@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPulse - Advanced Computer Network Suite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">NP</span>
+      <div>
+        <h1>NetPulse</h1>
+        <p>Advanced Computer Network Protocol Analyzer & Simulator (315321)</p>
+      </div>
+    </div>
+    <span id="health-pill" class="pill">Checking...</span>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. IPv4 / IPv6 Subnet Planner</h2>
+      <form id="subnet-form" class="controls">
+        <input id="cidr-input" type="text" value="192.168.10.0/24" placeholder="CIDR e.g. 192.168.10.0/24">
+        <input id="subnet-count" type="number" min="1" max="16" value="4">
+        <button type="submit">Analyze</button>
+      </form>
+      <pre id="subnet-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. OSPF vs RIPv2 Routing Simulator</h2>
+      <form id="routing-form" class="controls">
+        <select id="router-select">
+          <option value="R1">Source Router: R1</option>
+          <option value="R2">Source Router: R2</option>
+          <option value="R3">Source Router: R3</option>
+          <option value="R4">Source Router: R4</option>
+          <option value="R5">Source Router: R5</option>
+        </select>
+        <button type="submit">Compute Tables</button>
+      </form>
+      <pre id="routing-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. ICMPv4 Packet Builder & Checksum</h2>
+      <form id="icmp-form" class="controls">
+        <select id="icmp-type">
+          <option value="8">Type 8 - Echo Request</option>
+          <option value="0">Type 0 - Echo Reply</option>
+          <option value="3">Type 3 - Dest Unreachable</option>
+          <option value="11">Type 11 - Time Exceeded</option>
+        </select>
+        <input id="icmp-payload" type="text" value="ACN-315321-Ping">
+        <button type="submit">Build Packet</button>
+      </form>
+      <pre id="icmp-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Live TCP vs UDP Loopback Benchmark</h2>
+      <form id="transport-form" class="controls">
+        <input id="pkt-count" type="number" min="5" max="100" value="25">
+        <input id="pkt-size" type="number" min="64" max="4096" value="512">
+        <button type="submit">Run Benchmark</button>
+      </form>
+      <pre id="transport-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>5. DNS Resolution Tracer</h2>
+      <form id="dns-form" class="controls">
+        <input id="dns-domain" type="text" value="portal.studentlab.local">
+        <select id="dns-type">
+          <option value="A">A</option>
+          <option value="AAAA">AAAA</option>
+          <option value="CNAME">CNAME</option>
+          <option value="MX">MX</option>
+          <option value="NS">NS</option>
+        </select>
+        <button type="submit">Resolve</button>
+      </form>
+      <pre id="dns-output" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>6. SDN OpenFlow 1.3 & RTP Stream Analyzer</h2>
+      <form id="sdn-form" class="controls">
+        <input id="sdn-dst-ip" type="text" value="10.0.0.3" placeholder="Dest IP">
+        <input id="sdn-dst-port" type="number" value="80" placeholder="Port">
+        <button type="submit">Evaluate Flow</button>
+        <button id="rtp-btn" type="button" class="secondary">Analyze RTP</button>
+      </form>
+      <pre id="sdn-output" class="output"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

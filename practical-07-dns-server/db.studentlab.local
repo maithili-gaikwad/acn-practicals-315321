@@ -1,0 +1,15 @@
+$TTL 300
+@       IN      SOA     dns.studentlab.local. admin.studentlab.local. (
+                        2026122301
+                        3600
+                        900
+                        604800
+                        300 )
+
+@       IN      NS      dns.studentlab.local.
+dns     IN      A       192.168.10.2
+portal  IN      A       192.168.10.10
+ftp     IN      A       192.168.10.20
+mail    IN      A       192.168.10.25
+@       IN      MX 10   mail.studentlab.local.
+www     IN      CNAME   portal.studentlab.local.

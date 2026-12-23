@@ -1,0 +1,48 @@
+=== STATIC ROUTING (R1) ===
+enable
+configure terminal
+hostname R1
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface Serial0/0/0
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+interface Serial0/0/1
+ ip address 10.0.13.1 255.255.255.252
+ no shutdown
+ip route 192.168.2.0 255.255.255.0 10.0.12.2
+ip route 192.168.3.0 255.255.255.0 10.0.12.2
+end
+write memory
+
+=== RIPv2 CONFIGURATION (R1, R2, R3) ===
+configure terminal
+router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ network 10.0.0.0
+ passive-interface GigabitEthernet0/0
+end
+
+=== OSPFv2 CONFIGURATION (R1, R2, R3) ===
+configure terminal
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+interface Serial0/0/0
+ ip ospf cost 10
+interface Serial0/0/1
+ ip ospf cost 25
+end
+
+=== eBGPv4 CONFIGURATION (R1 AS 65001 <-> R3 AS 65002) ===
+configure terminal
+router bgp 65001
+ bgp router-id 1.1.1.1
+ neighbor 10.0.13.2 remote-as 65002
+ network 192.168.1.0 mask 255.255.255.0
+end

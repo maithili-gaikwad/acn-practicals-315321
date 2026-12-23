@@ -1,0 +1,5 @@
+zone "studentlab.local" {
+    type master;
+    file "/etc/bind/db.studentlab.local";
+    allow-transfer { none; };
+};
